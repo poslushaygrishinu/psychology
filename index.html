@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Осознанный путь к себе - Психологические курсы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #896C6C;
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #896C6C 0%, #E5BEB5 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-photo {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin: 0 auto 30px;
+            background: linear-gradient(45deg, #E5BEB5, #EEE6CA);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            overflow: hidden;
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .quote-block {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px auto;
+            max-width: 800px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            color: #896C6C;
+            line-height: 1.4;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #896C6C, #E5BEB5);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(137, 108, 108, 0.3);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(137, 108, 108, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            margin: 40px 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .section {
+            padding: 50px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section h2 {
+            color: #896C6C;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(45deg, #896C6C, #E5BEB5);
+            border-radius: 2px;
+        }
+
+        .section h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin: 30px 0 20px;
+        }
+
+        .error-list {
+            background: #F5FAE1;
+            border-left: 4px solid #896C6C;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .error-item {
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .error-item strong {
+            color: #896C6C;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .program-points {
+            background: #EEE6CA;
+            border-left: 4px solid #E5BEB5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .program-point {
+            margin: 10px 0;
+            padding: 8px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .module {
+            background: linear-gradient(135deg, #896C6C 0%, #E5BEB5 100%);
+            color: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(137, 108, 108, 0.3);
+        }
+
+        .module h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .module ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .module li {
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .module li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #EEE6CA;
+            font-weight: bold;
+        }
+
+        .pricing {
+            background: linear-gradient(135deg, #FEFFC4 0%, #C5B0CD 100%);
+            color: #896C6C;
+            padding: 40px;
+            text-align: center;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(254, 255, 196, 0.3);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .discount {
+            background: #F8B259;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin: 15px 0;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(248, 178, 89, 0.3);
+        }
+
+        .results {
+            background: #F5FAE1;
+            border-left: 4px solid #E5BEB5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .result-item {
+            margin: 10px 0;
+            padding: 8px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        /* Testimonials Carousel */
+        .testimonials-container {
+            position: relative;
+            max-width: 800px;
+            margin: 40px auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .testimonials {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial {
+            min-width: 100%;
+            background: white;
+            padding: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .testimonial img {
+            max-width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(137, 108, 108, 0.8);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .carousel-controls:hover {
+            background: rgba(137, 108, 108, 1);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-prev {
+            left: 20px;
+        }
+
+        .carousel-next {
+            right: 20px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #E5BEB5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #896C6C;
+            transform: scale(1.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: #896C6C;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: #EEE6CA;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #E5BEB5;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .profile-photo {
+                width: 300px;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 0;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .profile-photo {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .nav-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+            
+            .section {
+                padding: 30px 20px;
+            }
+            
+            .section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .module {
+                padding: 20px;
+            }
+            
+            .pricing-card {
+                height: 350px;
+            }
+            
+            .pricing-front, .pricing-back {
+                padding: 30px 20px;
+            }
+            
+            .pricing-price {
+                font-size: 2.5rem;
+            }
+            
+            .testimonials-container {
+                margin: 20px 10px;
+            }
+            
+            .testimonial {
+                padding: 30px 20px;
+            }
+            
+            .testimonial img {
+                max-height: 400px;
+            }
+            
+            .carousel-controls {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .carousel-prev {
+                left: 10px;
+            }
+            
+            .carousel-next {
+                right: 10px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .header .subtitle {
+                font-size: 1rem;
+            }
+            
+            .profile-photo {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .section {
+                padding: 20px 15px;
+            }
+            
+            .section h2 {
+                font-size: 1.5rem;
+            }
+            
+            .module {
+                padding: 15px;
+            }
+            
+            .pricing-card {
+                height: 300px;
+            }
+            
+            .pricing-front, .pricing-back {
+                padding: 20px 15px;
+            }
+            
+            .pricing-price {
+                font-size: 2rem;
+            }
+            
+            .pricing-description {
+                font-size: 1rem;
+            }
+            
+            .testimonial {
+                padding: 20px 15px;
+            }
+            
+            .testimonial img {
+                max-height: 300px;
+            }
+            
+            .carousel-controls {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+            
+            .quote-block {
+                padding: 20px;
+                margin: 20px auto;
+                font-size: 1rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #896C6C, #E5BEB5);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #E5BEB5, #EEE6CA);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="profile-photo">
+                    <img src="pics/11.PNG" alt="Елена Гришина - Психолог">
+                </div>
+                <h1>Осознанный путь к себе</h1>
+                <div class="quote-block">
+                    Не ломись в двери чужих сердец, так они ещё сильнее закроются перед тобой. Вместо этого стань желанным гостем и перед тобой откроется любое сердце.<br><br>
+                    Возьми пример с цветка, который не гонится за пчёлами, а даря им нектар, привлекает к себе.<br><br>
+                    Просто люби жизнь! Любовь — нектар, на который «слетаются» люди.
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <div class="container">
+        <div class="nav-buttons">
+            <a href="#program" class="nav-btn">Программа</a>
+            <a href="#pricing" class="nav-btn">Тарифы</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Key Errors Section -->
+            <section class="section" id="errors">
+                <h2>Ключевые женские ошибки в начале отношений с мужчиной</h2>
+                
+                <div class="error-list">
+                    <div class="error-item">
+                        <strong>💔 Связывать счастье исключительно с мужчиной</strong>
+                        «Когда он уходит, у меня сразу как будто пустота, и мне неинтересно ничем заниматься без него»<br>
+                        «Не могу быть наедине с собой и начинаю парня терроризировать, из-за этого мы ругаемся»
+                    </div>
+
+                    <div class="error-item">
+                        <strong>💔 Перекладывать ответственность за свою жизнь на мужчину</strong>
+                        «Если мы расстанемся, весь мир рухнет, я буду никем»<br>
+                        «Я его прошу время вместе проводить, предлагаю ему варианты, куда можно сходить, он не хочет/не может, а одна я не пойду»
+                    </div>
+
+                    <div class="error-item">
+                        <strong>💔 Отсутствие заинтересованности в заработке и собственном развитии</strong>
+                        «Мне особо ничего не нужно, хочу с ним 24/7 время проводить, а ему нужно личное пространство»<br>
+                        «Я вообще не карьеристка. Мне нужна работа, чтобы просто работать, а семью очень хочу»
+                    </div>
+
+                    <div class="error-item">
+                        <strong>💔 Требовать постоянного внимания от мужчины</strong>
+                        «15 минут не отвечает и у меня паника: мы расстанемся, от меня уйдут, меня не любят..»<br>
+                        «Меня накрывает, если он не пишет, долго отвечает, задерживается или отменяет встречу»
+                    </div>
+
+                    <div class="error-item">
+                        <strong>💔 Жить ради него</strong>
+                        «Я готова все свои планы перенести или отменить ради него»<br>
+                        «Я на все готова ради наших отношений, а он так поступает»
+                    </div>
+
+                    <div class="error-item">
+                        <strong>💔 Проявлять жалость к мужчине</strong>
+                        «Со мной у него может быть всё по-другому»<br>
+                        «Я ему помогала и дарила дорогие подарки, чтобы показать, что можно жить по-другому»
+                    </div>
+
+                    <div class="error-item">
+                        <strong>💔 Ожидать, что партнёр сам догадается о потребностях</strong>
+                        «Мне сложно даже воду или мороженное в парке попросить, что уж там говорить о чём-то другом»<br>
+                        «Мне иногда так хочется, чтобы меня обняли и поцеловали, побыть маленькой девочкой рядом с ним. Он что не видит, что мне это сейчас так нужно..»
+                    </div>
+                </div>
+
+                <p style="text-align: center; color: #666; margin-top: 30px;">
+                    Эти ошибки мешают построению здоровых и гармоничных отношений не только с партнёром, но и со своей собственной жизнью. Важно осознать их и заменить на более эффективные способы взаимодействия в первую очередь с собой.
+                </p>
+            </section>
+
+            <!-- Program Suitability -->
+            <section class="section" id="suitability">
+                <h2>Программа «Осознанный путь к себе» подойдёт вам, если вы</h2>
+                
+                <div class="program-points">
+                    <div class="program-point">
+                        <span>💊</span>
+                        <span>Оказались в той ситуации, где продолжаете просить изменить к вам отношение, вместо того чтобы просто встать и уйти</span>
+                    </div>
+                    <div class="program-point">
+                        <span>💊</span>
+                        <span>Находитесь в отношениях, в которых вам плохо, но все ещё кажется, что он изменится и у вас всё получится</span>
+                    </div>
+                    <div class="program-point">
+                        <span>💊</span>
+                        <span>Думаете, что мир рухнет или жизнь закончится, когда встаёт вопрос о расставании</span>
+                    </div>
+                    <div class="program-point">
+                        <span>💊</span>
+                        <span>Вспоминаете хорошие моменты и вас мгновенно накрывает, хочется всё вернуть обратно, нет сил на работу и/или учебу</span>
+                    </div>
+                    <div class="program-point">
+                        <span>💊</span>
+                        <span>Хотите ему написать, чтобы ещё раз поговорить или просто узнать как там у него дела, но понимаете, что лучше этого не делать</span>
+                    </div>
+                    <div class="program-point">
+                        <span>💊</span>
+                        <span>Ловите себя на мысли, что вдруг вы больше так не полюбите и это был лучший вариант</span>
+                    </div>
+                    <div class="program-point">
+                        <span>💊</span>
+                        <span>Чувствуете, что очень много вложили в отношения, и непонятно, как это начинать все с начала</span>
+                    </div>
+                    <div class="program-point">
+                        <span>💊</span>
+                        <span>Чувствуете, что потеряли контроль над своей жизнью и живете на автомате, нестабильное эмоциональное состояние</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Program Description -->
+            <section class="section" id="description">
+                <h2>Описание программы</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 30px;">
+                    Программа предусмотрена для онлайн изучения. Включает в себя видео-уроки, практические упражнения, психотехники, мое личное сопровождение вас по переписке в рамках программы - 4 недели! По завершению программы вас ждёт личная консультация со мной на 1 час по видеозвонку. Доступ к урокам сохраняется ещё на месяц после окончания. Уроки и все задания, также как и наше взаимодействие, будут на платформе Telegram.
+                </p>
+            </section>
+
+            <!-- Program Modules -->
+            <section class="section" id="program">
+                <h2>Содержание программы</h2>
+                
+                <div class="module">
+                    <h4>Модуль 1: Про отношения с партнёром и с собой</h4>
+                    <ul>
+                        <li>Токсичные отношения. Это про любовь?</li>
+                        <li>Как раз и навсегда спрыгнуть с эмоциональных качель?</li>
+                        <li>Потеряла себя. Что за этим скрывается?</li>
+                        <li>Психотехника «мама и папа»</li>
+                    </ul>
+                </div>
+
+                <div class="module">
+                    <h4>Модуль 2: Экстренная реанимация состояния</h4>
+                    <ul>
+                        <li>Освобождение от лишнего</li>
+                        <li>Примерка будущего</li>
+                        <li>Шаг навстречу целям</li>
+                        <li>Я имею особый смысл</li>
+                        <li>Психотехника «поиск ресурса»</li>
+                    </ul>
+                </div>
+
+                <div class="module">
+                    <h4>Модуль 3: Взращивание психологической зрелости</h4>
+                    <ul>
+                        <li>Я могу отстаивать свои личные границы</li>
+                        <li>Работа с ЭГО-состояниями: ребёнок, взрослый, родитель</li>
+                        <li>Сначала убедись в этом, потом иди в отношения</li>
+                        <li>Психотехника «трансформация опыта»</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Pricing -->
+            <section class="section" id="pricing">
+                <h2>Тариф</h2>
+                <div class="pricing">
+                    <h3>Стоимость программы</h3>
+                    <div class="price">6990₽</div>
+                    <div style="text-align: left; margin: 20px 0; line-height: 1.8;">
+                        <p><strong>Длительность:</strong> 4 недели + 1 месяц доступа к урокам</p>
+                        <p><strong>Включено:</strong> видео-уроки, практические упражнения, психотехники</p>
+                        <p><strong>Поддержка:</strong> личное сопровождение по переписке в рамках программы</p>
+                        <p><strong>Бонус:</strong> личная консультация 1 час по видеозвонку с психологом Гришиной Еленой</p>
+                    </div>
+                    <div class="discount">Первым трём желающим скидка 10%</div>
+                    <p style="margin-top: 15px; font-size: 0.9rem; font-weight: 600; color: #896C6C; background: white; padding: 8px 16px; border-radius: 20px; display: inline-block; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                        Напиши мне «Хочу в программу»
+                    </p>
+                    <p style="margin-top: 15px; font-size: 1.1rem;">
+                        <a href="https://t.me/elenaalgr" target="_blank" style="color: #896C6C; text-decoration: none; font-weight: bold; font-size: 1.2rem;"><span style="font-size: 0.8rem;">🔗</span> Связаться со мной</a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Results -->
+            <section class="section" id="results">
+                <h2>Результаты после прохождения программы</h2>
+                
+                <div class="results">
+                    <div class="result-item">
+                        <span>❤️</span>
+                        <span>Сформируете здоровый взгляд на отношения, в которых любовь - это прежде всего уважение и спокойствие</span>
+                    </div>
+                    <div class="result-item">
+                        <span>❤️</span>
+                        <span>Отпустите разрушающие убеждения и сформируете новые - поддерживающие</span>
+                    </div>
+                    <div class="result-item">
+                        <span>❤️</span>
+                        <span>Забудете, что такое обесценивать свою боль и научитесь расставлять правильные приоритеты в ситуациях, где требуется подумать прежде всего о себе</span>
+                    </div>
+                    <div class="result-item">
+                        <span>❤️</span>
+                        <span>Приобретёте уверенность в себе и силы для дальнейшего развития</span>
+                    </div>
+                    <div class="result-item">
+                        <span>❤️</span>
+                        <span>Станете для себя центром своей вселенной как минимум на 4 недели</span>
+                    </div>
+                    <div class="result-item">
+                        <span>❤️</span>
+                        <span>Научитесь проводить время наедине с собой качественно и с удовольствием</span>
+                    </div>
+                    <div class="result-item">
+                        <span>❤️</span>
+                        <span>Наведёте порядок в голове и перейдёте на новый уровень мышления</span>
+                    </div>
+                    <div class="result-item">
+                        <span>❤️</span>
+                        <span>Приобретёте инструменты для самопомощи</span>
+                    </div>
+                </div>
+
+                <p style="text-align: center; color: #666; margin-top: 30px; font-size: 1.1rem;">
+                    Я вас жду на программе «Осознанный путь к себе». Наша жизнь полна возможностей, а нам остаётся ими просто воспользоваться, а чтобы ими воспользоваться, нам нужно их видеть особенно тогда, когда мы в них нуждаемся.
+                </p>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="section" id="testimonials">
+                <h2>Отзывы моих клиентов</h2>
+                <div class="testimonials-container">
+                    <button class="carousel-controls carousel-prev" onclick="changeSlide(-1)">‹</button>
+                    <button class="carousel-controls carousel-next" onclick="changeSlide(1)">›</button>
+                    <div class="testimonials" id="testimonials-carousel">
+                        <div class="testimonial">
+                            <img src="pics/12.jpg" alt="Отзыв клиента">
+                        </div>
+                        <div class="testimonial">
+                            <img src="pics/13.jpg" alt="Отзыв клиента">
+                        </div>
+                        <div class="testimonial">
+                            <img src="pics/14.jpg" alt="Отзыв клиента">
+                        </div>
+                        <div class="testimonial">
+                            <img src="pics/15.jpg" alt="Отзыв клиента">
+                        </div>
+                        <div class="testimonial">
+                            <img src="pics/16.jpg" alt="Отзыв клиента">
+                        </div>
+                        <div class="testimonial">
+                            <img src="pics/17.jpg" alt="Отзыв клиента">
+                        </div>
+                        <div class="testimonial">
+                            <img src="pics/18.jpg" alt="Отзыв клиента">
+                        </div>
+                    </div>
+                    <div class="carousel-dots" id="carousel-dots">
+                        <span class="dot active" onclick="currentSlide(1)"></span>
+                        <span class="dot" onclick="currentSlide(2)"></span>
+                        <span class="dot" onclick="currentSlide(3)"></span>
+                        <span class="dot" onclick="currentSlide(4)"></span>
+                        <span class="dot" onclick="currentSlide(5)"></span>
+                        <span class="dot" onclick="currentSlide(6)"></span>
+                        <span class="dot" onclick="currentSlide(7)"></span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h3>Свяжитесь со мной</h3>
+            <div class="footer-links">
+                <a href="https://t.me/grishinaelal" class="footer-link" target="_blank">Ссылка на отзывы</a>
+                <a href="https://t.me/elenaal_grishina" class="footer-link" target="_blank">Ссылка на канал</a>
+                <a href="https://t.me/elenaalgr" class="footer-link" target="_blank">Личный контакт</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carousel functionality
+        let currentSlideIndex = 0;
+        const totalSlides = 7;
+
+        function showSlide(index) {
+            const carousel = document.getElementById('testimonials-carousel');
+            const dots = document.querySelectorAll('.dot');
+            
+            if (index >= totalSlides) currentSlideIndex = 0;
+            if (index < 0) currentSlideIndex = totalSlides - 1;
+            
+            carousel.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlideIndex);
+            });
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            showSlide(currentSlideIndex);
+        }
+
+        function currentSlide(index) {
+            currentSlideIndex = index - 1;
+            showSlide(currentSlideIndex);
+        }
+
+        // Auto-play carousel
+        setInterval(() => {
+            currentSlideIndex++;
+            showSlide(currentSlideIndex);
+        }, 5000);
+
+        // Touch/swipe support for mobile
+        let startX = 0;
+        let endX = 0;
+        const carousel = document.getElementById('testimonials-carousel');
+
+        carousel.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        });
+
+        carousel.addEventListener('touchend', (e) => {
+            endX = e.changedTouches[0].clientX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const threshold = 50;
+            const diff = startX - endX;
+            
+            if (Math.abs(diff) > threshold) {
+                if (diff > 0) {
+                    changeSlide(1); // Swipe left - next slide
+                } else {
+                    changeSlide(-1); // Swipe right - previous slide
+                }
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Initialize carousel
+        showSlide(0);
+    </script>
+</body>
+</html>
